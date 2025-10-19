@@ -1,0 +1,72 @@
+/* 
+   UBICACIÓN: src/components/Users/UserRoleForm.css
+   USADO EN: src/components/Users/UserRoleForm.js
+*/
+
+.role-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.role-form select {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid #ecf0f1;
+    border-radius: 6px;
+    font-size: 13px;
+    background: white;
+    color: #2c3e50;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.role-form select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.role-form select option {
+    color: #2c3e50;
+    background: white;
+}
+
+.update-btn {
+    padding: 8px 16px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.update-btn:hover:not(:disabled) {
+    background: #764ba2;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+}
+
+.update-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.update-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .role-form {
+        flex-direction: column;
+    }
+
+    .update-btn {
+        width: 100%;
+    }
+}

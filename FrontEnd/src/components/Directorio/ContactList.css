@@ -1,0 +1,332 @@
+/* 
+   UBICACIÓN: src/components/Directorio/ContactList.css
+   USADO EN: src/components/Directorio/ContactList.js
+*/
+
+.contact-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SIN CONTACTOS */
+.no-contacts {
+    grid-column: 1 / -1;
+    background: white;
+    border: 2px dashed #ecf0f1;
+    border-radius: 12px;
+    padding: 60px 40px;
+    text-align: center;
+    color: #7f8c8d;
+}
+
+.no-contacts-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.no-contacts p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.no-contacts p:first-child {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.no-contacts p:last-child {
+    color: #95a5a6;
+    font-size: 14px;
+}
+
+/* SOPORTE PARA VISTA DE LISTA */
+.contact-list.list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-list.list-view .contact-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: center;
+}
+
+.contact-list.list-view .contact-header {
+    grid-column: 1;
+    background: transparent;
+    padding: 0;
+    color: #2c3e50;
+}
+
+.contact-list.list-view .contact-header h3 {
+    margin: 0;
+}
+
+.contact-list.list-view .contact-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 0;
+}
+
+.contact-list.list-view .contact-info p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* VISTA DE TABLA */
+.contacts-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.contacts-table thead {
+    background: #f5f7fa;
+}
+
+.contacts-table th {
+    padding: 15px;
+    text-align: left;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 13px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.contacts-table td {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+    font-size: 13px;
+    color: #555;
+}
+
+.contacts-table tbody tr:hover {
+    background: #f9f9f9;
+}
+
+.contacts-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table-actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+/* VISTA DE TARJETA VERTICAL */
+.card-view .contact-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-view .contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* ORDENAMIENTO Y FILTRADO */
+.list-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.view-toggle {
+    display: flex;
+    gap: 8px;
+}
+
+.view-toggle button {
+    padding: 8px 12px;
+    border: 2px solid #ecf0f1;
+    background: white;
+    color: #7f8c8d;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.view-toggle button.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.sort-options {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.sort-options label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.sort-options select {
+    padding: 8px;
+    border: 2px solid #ecf0f1;
+    border-radius: 6px;
+    font-size: 13px;
+    background: white;
+    color: #2c3e50;
+    cursor: pointer;
+}
+
+/* SELECCIÓN MÚLTIPLE */
+.contact-card.selected {
+    border: 2px solid #667eea;
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.bulk-select-all {
+    padding: 8px 12px;
+    background: #ecf0f1;
+    color: #2c3e50;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.bulk-select-all:hover {
+    background: #d5dbdb;
+}
+
+/* ACCIONES EN LOTE */
+.bulk-action-bar {
+    background: #f5f7fa;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.bulk-selected-count {
+    font-size: 13px;
+    color: #7f8c8d;
+}
+
+.bulk-actions-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.bulk-action-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.bulk-export-btn {
+    background: #667eea;
+    color: white;
+}
+
+.bulk-export-btn:hover {
+    background: #764ba2;
+}
+
+.bulk-delete-btn {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+}
+
+.bulk-delete-btn:hover {
+    background: rgba(231, 76, 60, 0.3);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .contact-list {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+
+    .contacts-table {
+        font-size: 12px;
+    }
+
+    .contacts-table th,
+    .contacts-table td {
+        padding: 12px 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-list {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-list.list-view .contact-card {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-list.list-view .contact-info {
+        grid-template-columns: 1fr;
+    }
+
+    .no-contacts {
+        padding: 40px 20px;
+    }
+
+    .contacts-table {
+        display: none;
+    }
+
+    .list-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .view-toggle,
+    .sort-options {
+        width: 100%;
+    }
+
+    .bulk-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
